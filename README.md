@@ -60,10 +60,29 @@ O projeto encontra-se em fase de aprimoramento contínuo.
 **Próximas melhorias planejadas:**
 - [ ] Implementação de responsividade avançada para dispositivos móveis (Mobile-first).
 - [ ] Validação de formulários via JavaScript no Front-end.
-- [ ] Integração com banco de dados ou API para persistência de pedidos.
+- [x] API REST de pedidos (Python + FastAPI + SQLite) integrada ao formulário.
 
 ---
 
 ## 👩‍💻 Autora
 
 **Laura Muniz de Castro** · [LinkedIn](https://www.linkedin.com/in/lauramunizdecastro) · [GitHub](https://github.com/laurahttps)
+
+
+## API de Pedidos (FastAPI + SQLite)
+
+API REST que recebe os pedidos do formulário `pedidospp.html` e salva em um banco SQLite.
+
+Rotas: `POST /pedidos`, `GET /pedidos`, `GET /pedidos/{id}`, `PATCH /pedidos/{id}/status`, `DELETE /pedidos/{id}`, `GET /relatorios/por-tipo`.
+
+Como rodar:
+
+```bash
+cd api
+python -m venv .venv
+.venv\Scripts\activate   # Windows (Linux/Mac: source .venv/bin/activate)
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
+
+Depois abra http://127.0.0.1:8000/docs para testar as rotas.
